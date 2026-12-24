@@ -113,13 +113,13 @@ final class HeaderSignInTest extends AppTestCase
     {
         [$app] = $this->proxyApp();
         $this->createOwner($app);
-        // slim/psr7 folds Remote_User into Remote-User; the server's HTTP_* variables don't have it.
+        // slim/psr7 before 1.9.0 folded Remote_User into Remote-User; the server's HTTP_* variables don't have it.
         $browser = $this->viaProxy($app, ['Remote_User' => 'owner']);
 
         self::assertStringStartsWith('/login', self::location($browser));
         $psr7 = (new \Slim\Psr7\Factory\ServerRequestFactory())->createServerRequest('GET', '/')
             ->withHeader('Remote_User', 'owner');
-        self::assertSame('owner', $psr7->getHeaderLine('Remote-User'), 'why PSR-7\'s header list is not read');
+        self::assertSame('', $psr7->getHeaderLine('Remote-User'), 'slim/psr7 1.9.0 keeps the two spellings apart');
         $login = self::body($browser->get('/login'));
         self::assertStringContainsString('data-proxy-notice="missing"', $login);
         self::assertStringContainsString('class="auth__brand"', $login, 'in the signed-out layout (Phase 33.2)');

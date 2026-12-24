@@ -169,7 +169,7 @@ final readonly class Finance implements AskTool
                 'estimate' => $settlement?->isEstimate() ?? true,
                 'valued_on' => $date($figures->equity->valuedOn),
             ],
-            'mileage' => $mileage === null || $unit === null ? null : [
+            'mileage' => $mileage === null ? null : [
                 'allowance' => $this->kit->format->distance($mileage->allowanceKm, 0, $unit),
                 'distance_so_far' => $mileage->distanceKm === null
                     ? null

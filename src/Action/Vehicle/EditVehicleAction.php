@@ -88,7 +88,7 @@ final readonly class EditVehicleAction
 
             return $this->page->render($request, $response, RequestContext::formValues($request), $vehicle, $errors, 422);
         }
-        if ($photo !== null && $checked !== null) {
+        if ($photo !== null) {
             $this->vehicles->replacePhoto($user, $updated, $photo, $checked);
         } elseif (($input['remove_photo'] ?? '') === '1' && $updated->hasPhoto()) {
             $this->vehicles->removePhoto($user, $updated);
