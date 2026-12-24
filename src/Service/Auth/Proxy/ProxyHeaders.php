@@ -19,9 +19,10 @@ use Psr\Log\LoggerInterface;
  * logged at most once per address per hour and reads as no header.
  *
  * The headers are read from the server's `HTTP_*` variables, not from
- * PSR-7's header list: slim/psr7 builds that from getallheaders() and folds
- * `_` into `-`, so a client's `Remote_User` would arrive as `Remote-User`
- * past a proxy that overwrites only the dash spelling. Apache 2.4 and
+ * PSR-7's header list: slim/psr7 builds that from getallheaders(), and before
+ * 1.9.0 it folded `_` into `-`, so a client's `Remote_User` arrived as
+ * `Remote-User` past a proxy that overwrites only the dash spelling. This
+ * keeps sign-in from depending on that library's matching. Apache 2.4 and
  * nginx's FastCGI (with its default `underscores_in_headers off`) never
  * put a name with an underscore into the `HTTP_*` variables.
  */

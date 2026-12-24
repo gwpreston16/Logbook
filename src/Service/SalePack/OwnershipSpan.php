@@ -60,7 +60,7 @@ final readonly class OwnershipSpan
 
         $distance = null;
         $near = $first !== null && LocalTime::daysBetween($from, $first[1]) <= self::MAX_DAYS;
-        if ($near && $last !== null && $last !== $first[0]) {
+        if ($near && $last !== $first[0]) {
             $distance = Decimal::subtract($last->readingKm, $first[0]->readingKm);
             if (Decimal::compare($distance, '0') < 0) {
                 $distance = null;

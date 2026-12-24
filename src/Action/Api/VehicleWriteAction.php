@@ -46,15 +46,18 @@ final readonly class VehicleWriteAction
         }
 
         $vehicle = RequestContext::vehicle($request);
-        [$updated, $warnings] = match ($write) {
-            'edit' => array_values($this->vehicles->update(
+        ['vehicle' => $updated, 'warnings' => $warnings] = match ($write) {
+            'edit' => $this->vehicles->update(
                 $user,
                 $vehicle,
                 JsonInput::decode((string) $request->getBody()),
                 EditEntryAction::ifMatch($request),
-            )),
-            'archive' => [$this->vehicles->archive($user, $vehicle, JsonInput::decode((string) $request->getBody())), []],
-            'restore' => [$this->vehicles->restore($user, $vehicle), []],
+            ),
+            'archive' => [
+                'vehicle' => $this->vehicles->archive($user, $vehicle, JsonInput::decode((string) $request->getBody())),
+                'warnings' => [],
+            ],
+            'restore' => ['vehicle' => $this->vehicles->restore($user, $vehicle), 'warnings' => []],
             default => throw new \LogicException('The route names no vehicle write.'),
         };
         $read = $this->vehicles->read($user, $updated);

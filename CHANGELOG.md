@@ -10,12 +10,17 @@ is called out explicitly.
 - `symfony/mailer` 8.1.12 and `symfony/http-client` 7.4.25 fix six published
   advisories: STARTTLS bypass and reply injection in the mailer, and
   credential and proxy leaks in the HTTP client.
+- Dependency updates clear the 43 advisories published against Logbook's
+  production packages up to 2026-12-21, one of them critical: phpseclib
+  3.0.60, Slim 4.16.3, slim/psr7 1.9.0, slim/csrf 1.5.2, Twig 3.32.1,
+  smalot/pdfparser 2.15.0, cakephp/database 5.4.6, `symfony/mailer` 8.1.15,
+  and `symfony/http-client` and `symfony/mime` 7.4.27.
 
 ### Changed
 - **PHP 8.4.1 or later is now required** (8.4.0 is no longer supported): the
   fixed `symfony/mailer` needs it. Docker images and current distributions
   already ship a later 8.4 release.
-- Dependency updates: doctrine/dbal 4.6, twig 3.31, monolog 3.13 and other
+- Dependency updates: doctrine/dbal 4.6, monolog 3.14, php-jwt 7.3 and other
   minor and patch releases.
 
 ## [3.21.16] — 2026-11-19

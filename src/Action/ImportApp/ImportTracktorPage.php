@@ -125,7 +125,7 @@ final readonly class ImportTracktorPage
                 'manageable' => $manageable,
                 'preview' => $preview,
             ];
-            if (!$posted || $preview === null) {
+            if (!$posted) {
                 return $this->render($request, $response, $data);
             }
 
