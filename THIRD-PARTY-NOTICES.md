@@ -31,14 +31,14 @@ Production dependencies only; development tools are not shipped.
 | egulias/email-validator | 4.0.5 | MIT | https://github.com/egulias/EmailValidator |
 | fig/http-message-util | 1.1.5 | MIT | https://github.com/php-fig/http-message-util |
 | firebase/php-jwt | v7.3.1 | BSD-3-Clause | https://github.com/googleapis/php-jwt |
-| laravel/serializable-closure | v2.1.0 | MIT | https://github.com/laravel/serializable-closure |
+| laravel/serializable-closure | v2.2.0 | MIT | https://github.com/laravel/serializable-closure |
 | league/container | 5.2.0 | MIT | https://github.com/thephpleague/container |
 | monolog/monolog | 3.14.0 | MIT | https://github.com/Seldaek/monolog |
 | nikic/fast-route | 1.3.1 | BSD-3-Clause | https://github.com/nikic/FastRoute |
 | paragonie/constant_time_encoding | v3.1.5 | MIT | https://github.com/paragonie/constant_time_encoding |
 | paragonie/random_compat | v9.99.100 | MIT | https://github.com/paragonie/random_compat |
 | php-di/invoker | 2.3.7 | MIT | https://github.com/PHP-DI/Invoker |
-| php-di/php-di | 7.1.1 | MIT | https://php-di.org/ |
+| php-di/php-di | 7.1.2 | MIT | https://php-di.org/ |
 | phpseclib/phpseclib | 3.0.60 | MIT | http://phpseclib.sourceforge.net |
 | psr/cache | 3.0.0 | MIT | https://github.com/php-fig/cache |
 | psr/clock | 1.0.0 | MIT | https://github.com/php-fig/clock |

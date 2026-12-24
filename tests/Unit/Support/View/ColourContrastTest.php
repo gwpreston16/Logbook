@@ -263,7 +263,7 @@ final class ColourContrastTest extends TestCase
         preg_match('/:root\[data-theme="dark"\] \{(.*?)\}/s', $css, $explicit);
 
         self::assertNotEmpty($media[1] ?? null);
-        self::assertSame(self::declarations($media[1] ?? ''), self::declarations($explicit[1] ?? ''));
+        self::assertSame(self::declarations($media[1]), self::declarations($explicit[1] ?? ''));
     }
 
     /**
