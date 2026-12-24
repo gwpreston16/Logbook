@@ -176,7 +176,7 @@ The production stacks are unchanged: `true` by default.
 
 ### Requirements
 
-- **64-bit** PHP **8.4** (8.5 also works) with `intl`, `mbstring`,
+- **64-bit** PHP **8.4.1** or later (8.5 also works) with `intl`, `mbstring`,
   `sodium`, `gd` (with JPEG, PNG and WebP), `exif`, `pdo`, and `pdo_pgsql`
   **or** `pdo_mysql` (`pdo_sqlite` for SQLite); Composer 2. `gd` and `exif`
   are required from 2.8.0: every photo upload is turned upright and

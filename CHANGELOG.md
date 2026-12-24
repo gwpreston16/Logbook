@@ -6,6 +6,11 @@ is called out explicitly.
 
 ## [Unreleased]
 
+## [3.21.17] — 2026-12-24
+
+**Security updates for the libraries Logbook is built on.** No migration.
+Bare-PHP installs need PHP 8.4.1 or later: see the upgrade notes.
+
 ### Security
 - `symfony/mailer` 8.1.12 and `symfony/http-client` 7.4.25 fix six published
   advisories: STARTTLS bypass and reply injection in the mailer, and
@@ -20,8 +25,18 @@ is called out explicitly.
 - **PHP 8.4.1 or later is now required** (8.4.0 is no longer supported): the
   fixed `symfony/mailer` needs it. Docker images and current distributions
   already ship a later 8.4 release.
-- Dependency updates: doctrine/dbal 4.6, monolog 3.14, php-jwt 7.3 and other
-  minor and patch releases.
+- Dependency updates: doctrine/dbal 4.6, monolog 3.14, php-jwt 7.3, PHP-DI
+  7.1.2 and other minor and patch releases; in the browser, Alpine 3.17.6 and
+  Chart.js 4.6.3.
+- **For contributors:** the test suite runs on PHPUnit 13 and static analysis
+  on PHPStan 2.4; the dev stack's Mailpit is 1.34.1.
+
+### Upgrade notes
+- **Bare PHP:** check `php -v` before upgrading. On PHP 8.4.0
+  `composer install` stops, so update PHP to 8.4.1 or later first. After
+  pulling, run `composer install --no-dev -o` as the upgrade guide says: the
+  security fixes are in the libraries it installs.
+- **Docker:** pull the new image and restart; it has everything.
 
 ## [3.21.16] — 2026-11-19
 
@@ -4775,7 +4790,8 @@ First release: Phases 0 and 1 (foundations, accounts and garage).
   sprite (no CDN requests); base components for cards, lists, buttons, chips,
   forms, pills and alerts.
 
-[Unreleased]: https://github.com/gwpreston16/Logbook/compare/v3.21.16...HEAD
+[Unreleased]: https://github.com/gwpreston16/Logbook/compare/v3.21.17...HEAD
+[3.21.17]: https://github.com/gwpreston16/Logbook/compare/v3.21.16...v3.21.17
 [3.21.16]: https://github.com/gwpreston16/Logbook/compare/v3.21.15...v3.21.16
 [3.21.15]: https://github.com/gwpreston16/Logbook/compare/v3.21.14...v3.21.15
 [3.21.14]: https://github.com/gwpreston16/Logbook/compare/v3.21.13...v3.21.14
