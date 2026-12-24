@@ -89,7 +89,7 @@ final readonly class CreateVehicleAction
 
             return $this->page->render($request, $response, RequestContext::formValues($request), null, $errors, 422);
         }
-        if ($photo !== null && $checked !== null) {
+        if ($photo !== null) {
             $this->vehicles->replacePhoto($user, $vehicle, $photo, $checked);
         }
         if ($withFirstInspection) {

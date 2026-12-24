@@ -173,7 +173,7 @@ final readonly class DashboardService
             archivedCount: $this->vehicles->counts($user)['archived'],
             vehicles: $active,
             selected: $selected,
-            pinned: $selected !== null && $counts !== null
+            pinned: $selected !== null
                 ? $this->pinned($user, $selected, $this->snapshots->of([$selected], $counts)[0], $efficiency, $overview, $today)
                 : null,
             fleet: $show(DashboardWidget::Fleet) && $counts !== null

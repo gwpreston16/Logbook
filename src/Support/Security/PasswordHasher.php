@@ -49,7 +49,9 @@ final readonly class PasswordHasher
      */
     public function verifyDummy(#[SensitiveParameter] string $password): void
     {
-        password_verify($password, self::DUMMY_HASH);
+        // Only the time it takes matters. The result is assigned because PHPStan 2.4
+        // reports the bare call as having no effect; the call must stay.
+        $unused = password_verify($password, self::DUMMY_HASH);
     }
 
     public function needsRehash(string $hash): bool
