@@ -41,7 +41,8 @@ const icons = [
   'arrow_forward',
   'arrow_upward',
   'attach_file',
-  'backup',
+  // Material Symbols 0.50 dropped the `backup` name; `cloud_upload` is the same drawing.
+  { name: 'backup', file: 'cloud_upload' },
   'badge',
   'bar_chart',
   'battery_charging_full',
